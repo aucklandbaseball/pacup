@@ -26,14 +26,14 @@ h1,h2,h3{font-family:var(--d);font-weight:800;letter-spacing:-.01em;line-height:
 .mk{height:clamp(74px,16vw,118px);display:block;margin:0 auto 22px}.top h1{font-size:clamp(46px,13.5vw,92px);line-height:.95;text-transform:uppercase;white-space:nowrap}.top p{font:800 clamp(17px,4.9vw,30px)/1.2 var(--d);text-transform:uppercase;margin-top:8px}.top p+p{font:600 clamp(14px,3.6vw,18px)/1.4 var(--d);text-transform:none;margin-top:6px}.top a{color:#fff;text-underline-offset:3px}.top h1,.top p{text-shadow:0 1px 14px rgba(26,8,96,.5)}
 .note{background:light-dark(#1a1040,#241a52);color:#fff;padding-block:9px;font-size:15px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav .in{display:flex;overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;font:700 17px var(--d);color:var(--mute);text-decoration:none;padding:14px 13px 14px;position:relative}nav a:first-child{margin-left:-13px}@media(max-width:480px){nav .in{padding-inline:5px;justify-content:space-between}nav a{font-size:13px;letter-spacing:-.01em;padding-inline:6px}nav a:first-child{margin-left:0}}nav a[aria-current=page]{color:var(--ink)}nav a[aria-current=page]::after{content:"";position:absolute;inset:auto 6px 0;height:5px;border-radius:5px 5px 0 0;background:var(--wash)}
+nav a{flex:none;font:700 17px var(--d);color:var(--mute);text-decoration:none;padding:14px 13px 14px;position:relative}nav a:first-child{margin-left:-13px}@media(max-width:720px){nav .in{padding-inline:4px;justify-content:space-between}nav a{font-size:clamp(11.5px,3.25vw,17px);letter-spacing:-.01em;padding-inline:clamp(2px,.9vw,6px)}nav a:first-child{margin-left:0}}nav a[aria-current=page]{color:var(--ink)}nav a[aria-current=page]::after{content:"";position:absolute;inset:auto 6px 0;height:5px;border-radius:5px 5px 0 0;background:var(--wash)}
 main{padding-block:20px 64px}.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;align-items:center}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{font-family:inherit;font-size:16px;font-weight:600;line-height:1;min-height:44px;padding:0 15px;border:0;background:var(--bg);color:var(--mute);cursor:pointer}.seg button+button{border-left:1px solid var(--line)}.seg button[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#0e1420)}
 select{font:inherit;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
 </style>
 <header class="top"><div class="in"><svg class="mk" viewBox="310 95 402 440" role="img" aria-label="Pā"><path fill="#fff" fill-rule="evenodd" d="M415 101h186v64H415zM507 188 317.500 529H388l33.500-57.500H503c58 0 99.500-44 99.500-95 0-13.500-3.500-27-10.500-39.500zM507 318l26 48c10 19-2 45-30 45h-48.500zM624 393l80 136h-77l-38-65c17-16 32-42 35-71z"/></svg><h1>Pā Cup</h1><p>Baseball in the Break 2027</p><p>Auckland, 14–17 January</p><p>Hosted by <a href="https://baysidebaseball.co.nz/">Bayside Baseball Club</a><br>Crossfield Reserve, Glendowie</p></div></header>
 <div class="note" id="note"><div class="in"><b>Draft for review.</b> Times and rules can still change.</div></div>
-<nav aria-label="Sections"><div class="in"><a href="#draw">Draw</a><a href="#standings">Standings</a><a href="#volunteers">Volunteers</a><a href="#map">Map</a><a href="#rules">Rules</a><a href="#first-aid">First aid</a></div></nav>
+<nav aria-label="Sections"><div class="in"><a href="#draw">Draw</a><a href="#standings">Standings</a><a href="#stats">Stats</a><a href="#volunteers">Volunteers</a><a href="#map">Map</a><a href="#rules">Rules</a><a href="#first-aid">First aid</a></div></nav>
 <main class="in">
 <style>
 .day{margin-bottom:34px}.day>h2{border-bottom:5px solid;border-image:var(--wash) 1;padding-bottom:6px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.today{font:700 13px var(--d);background:var(--good);color:light-dark(#fff,#0e1420);border-radius:4px;padding:3px 8px}
@@ -47,6 +47,17 @@ select{font:inherit;min-height:44px;padding:0 10px;border:1px solid var(--line);
 table{border-collapse:collapse;width:100%;margin-top:8px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font:700 14px var(--d);color:var(--mute)}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.box{margin-bottom:32px}.box h2{display:flex;gap:10px;align-items:center}.box h2 .chip{padding:7px 10px;font-size:16px}.sub{color:var(--mute);margin-top:8px;max-width:68ch}
 </style>
 <section id="s-standings" hidden></section>
+<style>
+#sbar .seg button{padding-inline:13px}.sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between;margin:6px 0 14px}.sh span,.ph small{color:var(--mute);font-size:15px}.fn{margin-top:26px;font-size:15px}.lo{font-size:14px;margin-top:6px}
+input[type=search]{font:inherit;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);flex:1 1 150px;max-width:300px}.lk{border:0;background:none;padding:10px 0;font:inherit;font-weight:600;color:var(--acc);cursor:pointer;display:inline-block;text-decoration:none}
+.lg{display:grid;gap:30px 32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));align-items:start}.lc h3{border-bottom:5px solid;border-image:var(--wash) 1;padding-bottom:6px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.lc abbr{font:700 14px var(--d);letter-spacing:0;color:var(--mute);white-space:nowrap}
+.lb{list-style:none;margin:0;padding:0}.lb>li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding-block:8px;border-bottom:1px solid var(--line)}.rk{font:700 15px var(--d);color:var(--mute)}.vl{font:800 17px/1.2 var(--d);font-variant-numeric:tabular-nums}.one .vl{font-size:25px;color:var(--acc)}.one .rk{color:var(--acc)}
+.lb a,.stt a{color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.lb small{display:block;font-size:14px;color:var(--mute)}.lb details{grid-column:2/4}.lb summary{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;font-weight:600;list-style:none}.lb summary::-webkit-details-marker{display:none}.lb summary span::after{content:" ▾";color:var(--mute)}.lb [open] summary span::after{content:" ▴"}.lb details div{padding-top:8px}
+.tbx{overflow:auto;max-height:calc(100dvh - 76px);border:1px solid var(--line);border-radius:10px}.stt{border-collapse:separate;border-spacing:0;margin:0;font-size:15px;font-variant-numeric:tabular-nums}.stt th,.stt td{text-align:right;white-space:nowrap;padding:9px 9px}.stt thead th{position:sticky;top:0;z-index:2;background:var(--sur);color:var(--ink);font-size:13px;padding:0}.stt thead tr+tr th{top:var(--gh,24px);padding-inline:2px}.stt .gp th{border:0;padding:7px 9px 0;color:var(--mute);text-align:left}.stt .gs{border-left:1px solid var(--line)}.stt .nm{position:sticky;left:0;z-index:1;text-align:left;background:var(--bg);min-width:128px;max-width:190px;white-space:normal;box-shadow:inset -1px 0 var(--line)}.stt thead .nm{z-index:3;background:var(--sur)}.stt thead button{all:unset;cursor:pointer;padding:10px 7px;white-space:nowrap}.stt thead button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}.stt .jn,.stt .dim{color:var(--mute)}.stt .tm th{text-align:left;background:var(--sur);color:var(--ink);padding-top:13px;font-size:15px}.stt .tm span{position:sticky;left:9px}.stt [aria-sort] button{color:var(--acc)}.stt [aria-sort=ascending] button::after{content:" ▲"}.stt [aria-sort=descending] button::after{content:" ▼"}.stt tr:last-child td{border-bottom:0}
+.ph{margin:4px 0 24px}.ph h2{font-size:clamp(30px,8vw,44px)}.ph h2 span{color:var(--mute)}.ph p{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-weight:500}.ph .chip{padding:7px 10px}.ph small{font-weight:400}.kv{margin:0}.kv th,.kv td{vertical-align:baseline}.kv th{font:inherit;color:var(--ink);padding-left:0}.kv td{text-align:right;white-space:nowrap;color:var(--mute);width:62px;padding-right:0}.kv td.vl{color:var(--ink)}
+.stt thead tr+tr th{vertical-align:middle}@media(max-width:480px){#stat .bar{flex-wrap:nowrap}#stat .bar>*{flex:1 1 0}#stat .bar .lk{flex:none}#sbar .seg{width:100%}#sbar .seg button{flex:1;padding-inline:2px}}
+</style>
+<section id="s-stats" hidden><div class="bar" id="sbar" hidden><div class="seg" id="sg" role="group" aria-label="Grade"></div><div class="seg" id="sv" role="group" aria-label="Stats"></div></div><div id="stat"></div></section>
 <style>
 .vg{padding-block:12px;border-bottom:1px solid var(--line)}.vh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-weight:500}.vh .chip{padding:6px 9px;font-size:13px}.vh span:last-child{color:var(--mute);font-weight:400;font-size:15px}
 .roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}.role{border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:15px}.role small{display:block;font-size:13px;color:var(--mute)}.role.open,.open2{background:var(--warnbg)}.role.open b,.open2 b{color:var(--warn)}
@@ -158,8 +169,95 @@ function rulesTab(){
   `<div class="rs"><h3>Pitch counts</h3><p style="margin:8px 0;max-width:75ch">${D.rules.intro}</p><p style="max-width:75ch">${D.rules.q}</p><div class="scroll"><table><tr>${["Ages 14 and under",rg==="12U"?"":"Ages 15–16","Threw Thu","Threw Fri","Threw Sat"].filter(Boolean).map(x=>`<th>${x}</th>`).join("")}</tr>${D.rules.pitch.map(r=>`<tr>${[0,1,3,4,5].filter(k=>!(k===1&&rg==="12U")).map(k=>`<td class="${r[k]==="Done"?"done":""}">${k<2?"<b>"+r[k]+"</b>":r[k]}</td>`).join("")}</tr>`).join("")}</table></div>${ul(D.rules.pitchB)}</div>
   <div class="rs"><h3>Standings and finals</h3>${ul(D.rules.finals)}</div><div class="rs"><h3>Same in every grade</h3>${ul(D.rules.same)}</div>`}
 function render(){drawTab();standTab();volTab();rulesTab()}
-const TABS=["draw","standings","volunteers","map","rules","first-aid"];
-function route(first){const h=location.hash.slice(1),t=TABS.includes(h)?h:"draw";for(const x of TABS)$("#s-"+x).hidden=x!==t;document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+t?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+// Stats: the ABA League Stats page's logic (aucklandbaseball/stats) for the Pā Cup's GameChanger Leaders Reports.
+// GameChanger's numbers and rankings are shown as exported; nothing is worked out here. Each grade uses its newest file.
+const ST_LIST="stats-files.json";
+const ST={g:"",tab:"players",pl:"",q:"",team:"",sort:null,data:null,err:false,at:0};
+const ST_TABS=["players","batting","pitching","fielding"],cap=s=>s[0].toUpperCase()+s.slice(1);
+// code: [column in GameChanger's file, name shown here]
+const ST_COL={GP:["Games Played","Games played"],PA:["Plate Appearances","Plate appearances"],AVG:["Batting Average","Batting average"],OBP:["On-base Percentage","On-base percentage"],SLG:["Slugging Percentage","Slugging percentage"],OPS:["On-base Percentage + Slugging Percentage","On-base plus slugging"],H:["Hits","Hits"],"2B":["Doubles","Doubles"],"3B":["Triples","Triples"],HR:["Home Runs","Home runs"],RBI:["Runs Batted In","Runs batted in"],QAB:["Quality At-Bats","Quality at-bats"],IP:["Innings Pitched","Innings pitched"],ERA:["Earned Run Average","Earned run average"],WHIP:["Walks Hits Innings Pitched","Walks + hits per inning"],BAA:["Batting Average Against","Batting average against"],W:["Wins","Wins"],K:["Strikeouts","Strikeouts"],FPCT:["Fielding Percentage","Fielding percentage"],PO:["Putouts","Putouts"]};
+const ST_SET={Batting:["GP","PA","AVG","OBP","SLG","OPS","H","2B","3B","HR","RBI","QAB"],Pitching:["IP","ERA","WHIP","BAA","W","K"],Fielding:["FPCT","PO"]};
+const ST_LEAD={batting:["AVG","OBP","SLG","OPS","RBI","HR","H","2B","3B","QAB"],pitching:["ERA","WHIP","BAA","W","K"],fielding:["FPCT","PO"]};
+const ST_IS=(l=>Object.fromEntries(Object.entries(l).map(([k,x])=>[k,new Set(x.split(" "))])))({r3:"AVG OBP SLG OPS BAA FPCT",r2:"ERA WHIP",low:"ERA WHIP BAA",count:"RBI HR H 2B 3B QAB W K PO",plain:"GP PA IP"});
+const stNum=x=>{const s=String(x??"").trim(),n=Number(s);return s===""||!Number.isFinite(n)?null:n};
+const stSlug=s=>String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+const stFmt=(k,x)=>{const n=stNum(x);if(n===null||(k==="IP"&&!n))return"–";if(ST_IS.r3.has(k))return n.toFixed(3).replace(/^0(?=\.)/,"");return ST_IS.r2.has(k)?n.toFixed(2):String(x).trim()};
+const stHash=(...p)=>"#"+["stats",ST.g.toLowerCase(),...p].join("-");
+const stTeam=t=>short(t,ST.g);
+const stDay=d=>LONG[d]||new Date(d+"T12:00").toLocaleDateString("en-NZ",{day:"numeric",month:"long",year:"numeric"});
+function stRows(text){
+  const seen={};
+  return csv(text).filter(r=>r.Team&&"Games Played"in r).map(r=>{
+    const name=`${r["First Name"]||""} ${r["Last Name"]||""}`.trim(),j=r["Jersey Number"]||"",base=stSlug(name+" "+j)||"player",n=seen[base]=(seen[base]||0)+1;
+    const p={name,j,team:r.Team,id:n>1?base+"-"+n:base,v:{},r:{}};
+    for(const[k,[c]]of Object.entries(ST_COL)){p.v[k]=r[c]??"";p.r[k]=stNum(r[c+" (rank)"])}
+    return p})}
+async function loadStats(){
+  ST.at=Date.now();
+  const get=async u=>{const r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw 0;return r};
+  try{
+    const best={};
+    for(const p of await(await get(ST_LIST)).json()){
+      const f=p.split("/").pop(),g=/12[ _]*U(?![a-z])|major/i.test(f)?"12U":/14[ _]*U(?![a-z])|junior/i.test(f)?"14U":/16[ _]*U(?![a-z])|senior/i.test(f)?"16U":"";
+      const date=(/20\d\d-\d\d-\d\d/.exec(f)||[""])[0],key=date+" "+((/\((\d+)\)/.exec(f)||[,"0"])[1]).padStart(3,"0");   // same date: a re-download, "(1)", beats the first
+      if(g&&(!best[g]||key>best[g].key))best[g]={p,date,key}}
+    const data={};
+    await Promise.all(Object.entries(best).map(async([g,b])=>{try{const rows=stRows(await(await get(b.p.split("/").map(encodeURIComponent).join("/"))).text());if(rows.length)data[g]={rows,date:b.date}}catch(e){if(ST.data?.[g])data[g]=ST.data[g]}}));
+    ST.data=data;ST.err=false}
+  catch(e){ST.err=!ST.data}
+  if(!$("#s-stats").hidden)statsTab()}
+function statsRoute(h){
+  const m=/^stats(?:-(1[246]u))?(?:-(players|batting|pitching|fielding)|-player-(.+))?$/.exec(decodeURIComponent(h))||[],was=ST.g;
+  ST.g=(m[1]||"").toUpperCase()||ST.g;if(m[2]||!m[3])ST.tab=m[2]||(m[1]?"players":ST.tab);ST.pl=m[3]||"";
+  if(ST.g!==was)Object.assign(ST,{q:"",team:"",sort:null});
+  if(ST_LIST&&Date.now()-ST.at>120000)loadStats();
+  statsTab()}
+function statsTab(){
+  const el=$("#stat"),have=GR.filter(g=>ST.data?.[g]);
+  $("#sbar").hidden=!have.length;
+  if(!have.length){
+    el.innerHTML=ST.err?`<p>Couldn’t load the stats. Please refresh the page.</p>`:ST_LIST&&!ST.data?`<p class="sub">Loading stats…</p>`:`<h2>Stats start on Thursday 14 January</h2><p class="sub">Batting, pitching and fielding stats for every player go up here after each day’s games.</p>`;return}
+  if(!GR.includes(ST.g))ST.g=have[0];
+  seg($("#sg"),GR,ST.g,o=>location.hash=`stats-${o.toLowerCase()}-${ST.tab}`);
+  seg($("#sv"),ST_TABS.map(cap),ST.pl?"Players":cap(ST.tab),o=>{const h=stHash(o.toLowerCase());if(location.hash===h)statsTab();else location.hash=h});
+  const d=ST.data[ST.g];
+  if(!d){el.innerHTML=`<p class="sub">No ${ST.g} stats yet.</p>`;return}
+  const p=ST.pl&&d.rows.find(x=>x.id===ST.pl);
+  if(ST.pl&&!p){el.innerHTML=`<p class="sub">That player isn’t in the ${ST.g} stats.</p>`;return}
+  el.innerHTML=(p?stPlayer(p,d):`<div class="sh"><h2>${ST.g} ${ST.tab==="players"?"players":ST.tab+" leaders"}</h2>${d.date?`<span>Stats to ${stDay(d.date)}</span>`:""}</div>`+(ST.tab==="players"?stTable(d):stLeaders(d)))+
+    `<p class="sub fn">Stats and rankings are from GameChanger. To be ranked, a player needs at least one plate appearance (or, for pitching, one inning pitched) for each game their team has played.${p||ST.tab!=="batting"&&ST.tab!=="fielding"?" In innings pitched, .1 is one out and .2 is two outs.":""}</p>`;
+  if(!p&&ST.tab==="players")stTableOn(d)}
+function stLeaders(d){
+  const who=p=>`<a href="${stHash("player",p.id)}">${esc(p.name)}</a><small>${esc(stTeam(p.team))}</small>`;
+  return`<div class="lg">`+ST_LEAD[ST.tab].map(k=>{
+    const q=d.rows.filter(p=>p.r[k]!==null&&p.r[k]<=10&&stNum(p.v[k])!==null&&!(ST_IS.count.has(k)&&!(stNum(p.v[k])>0))).sort((a,b)=>a.r[k]-b.r[k]||a.name.localeCompare(b.name)),ranks=[...new Set(q.map(p=>p.r[k]))];
+    return`<section class="lc"><h3>${ST_COL[k][1]}<abbr>${k}</abbr></h3>`+(q.length?`<ol class="lb">`+ranks.map(n=>{const s=q.filter(p=>p.r[k]===n),rk=(s.length>1?"=":"")+n,c=n===1?' class="one"':"",val=`<b class="vl">${stFmt(k,s[0].v[k])}</b>`;
+      return s.length>3?`<li${c}><span class="rk">${rk}</span><details><summary><span>${s.length} players tied</span>${val}</summary>${s.map(p=>`<div>${who(p)}</div>`).join("")}</details></li>`:s.map(p=>`<li${c}><span class="rk">${rk}</span><span>${who(p)}</span>${val}</li>`).join("")}).join("")+`</ol>`:`<p class="sub">No one’s ranked yet.</p>`)+(ST_IS.low.has(k)&&q.length?`<p class="sub lo">Lowest is best.</p>`:"")+`</section>`}).join("")+`</div>`}
+function stTable(d){
+  const teams=[...new Set(d.rows.map(p=>p.team))].sort((a,b)=>a.localeCompare(b));if(!teams.includes(ST.team))ST.team="";
+  return`<div class="bar"><input id="sq" type="search" placeholder="Find a player" aria-label="Find a player" autocomplete="off" value="${esc(ST.q)}"><select id="stm" aria-label="Team"><option value="">All teams</option>${teams.map(t=>`<option value="${esc(t)}"${t===ST.team?" selected":""}>${esc(stTeam(t))}</option>`).join("")}</select><button class="lk" id="srs" hidden>Group by team</button></div>
+  <div class="tbx"><table class="stt"><thead><tr class="gp"><th class="nm"></th><th></th>${Object.entries(ST_SET).map(([l,ks])=>`<th class="gs" colspan="${ks.length}">${l}</th>`).join("")}</tr><tr><th class="nm" data-k="name"><button>Player</button></th><th>#</th>${Object.values(ST_SET).map(ks=>ks.map((k,i)=>`<th${i?"":' class="gs"'} data-k="${k}"><button title="${ST_COL[k][1]}">${k}</button></th>`).join("")).join("")}</tr></thead><tbody id="stb"></tbody></table></div>`}
+function stTableOn(d){
+  const tr=p=>`<tr><td class="nm"><a href="${stHash("player",p.id)}">${esc(p.name)}</a></td><td class="jn">${esc(p.j)}</td>${Object.values(ST_SET).map(ks=>ks.map((k,i)=>{const x=stFmt(k,p.v[k]);return`<td class="${i?"":"gs "}${x==="–"?"dim":""}">${x}</td>`}).join("")).join("")}</tr>`;
+  const t=$(".stt"),up=()=>{
+    const q=ST.q.trim().toLowerCase(),l=d.rows.filter(p=>(!ST.team||p.team===ST.team)&&(!q||`${p.name} ${p.j}`.toLowerCase().includes(q))),cols=2+Object.values(ST_SET).flat().length;let h="";
+    if(ST.sort){const{k,dir}=ST.sort;h=l.sort((a,b)=>{if(k==="name")return dir*a.name.localeCompare(b.name);const x=stNum(a.v[k]),y=stNum(b.v[k]);return x===null||y===null?(x===null)-(y===null):dir*(x-y)||a.name.localeCompare(b.name)}).map(tr).join("")}
+    else for(const m of[...new Set(l.map(p=>p.team))].sort((a,b)=>a.localeCompare(b)))h+=`<tr class="tm"><th colspan="${cols}"><span>${esc(stTeam(m))}</span></th></tr>`+l.filter(p=>p.team===m).sort((a,b)=>a.name.localeCompare(b.name)).map(tr).join("");
+    $("#stb").innerHTML=h||`<tr><td class="nm" colspan="${cols}">No players found.</td></tr>`;$("#srs").hidden=!ST.sort;
+    t.querySelectorAll("th[data-k]").forEach(x=>ST.sort?.k===x.dataset.k?x.setAttribute("aria-sort",ST.sort.dir>0?"ascending":"descending"):x.removeAttribute("aria-sort"))};
+  t.style.setProperty("--gh",t.tHead.rows[0].getBoundingClientRect().height+"px");
+  $("#sq").oninput=e=>{ST.q=e.target.value;up()};$("#stm").onchange=e=>{ST.team=e.target.value;up()};$("#srs").onclick=()=>{ST.sort=null;up()};
+  t.querySelectorAll("th[data-k] button").forEach(b=>b.onclick=()=>{const k=b.parentElement.dataset.k;ST.sort=ST.sort?.k===k?{k,dir:-ST.sort.dir}:{k,dir:k==="name"||ST_IS.low.has(k)?1:-1};up()});
+  up()}
+function stPlayer(p,d){
+  const ord=n=>n+(["th","st","nd","rd"][(n%100-20)%10]||["th","st","nd","rd"][n%100]||"th");
+  const rank=k=>{const n=p.r[k];if(ST_IS.plain.has(k)||n===null||stNum(p.v[k])===null||(ST_IS.count.has(k)&&!stNum(p.v[k])))return"";return(d.rows.filter(x=>x.r[k]===n).length>1?"=":"")+ord(n)};
+  const show={Batting:1,Pitching:stNum(p.v.IP)>0||stNum(p.v.ERA)!==null,Fielding:stNum(p.v.FPCT)!==null||stNum(p.v.PO)>0};
+  return`<a class="lk" href="${stHash("players")}">← All ${ST.g} players</a><div class="ph"><h2>${esc(p.name)}${p.j?` <span>#${esc(p.j)}</span>`:""}</h2><p><span class="chip c${ST.g}">${ST.g}</span> ${esc(stTeam(p.team))}${d.date?`<small>Stats to ${stDay(d.date)}</small>`:""}</p></div>
+  <div class="lg">${Object.entries(ST_SET).filter(([l])=>show[l]).map(([l,ks])=>`<section class="lc"><h3>${l}<abbr>Rank in ${ST.g}</abbr></h3><table class="kv">${ks.map(k=>`<tr><th>${ST_COL[k][1]}</th><td class="vl">${stFmt(k,p.v[k])}</td><td>${rank(k)}</td></tr>`).join("")}</table></section>`).join("")}</div>`}
+
+const TABS=["draw","standings","stats","volunteers","map","rules","first-aid"];
+function route(first){const h=location.hash.slice(1),t=TABS.includes(h)?h:/^stats-/.test(h)?"stats":"draw";for(const x of TABS)$("#s-"+x).hidden=x!==t;document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+t?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(t==="stats")statsRoute(h);
   if(!first)scrollTo(0,Math.min(scrollY,$("nav").offsetTop));else if(t==="draw"&&LONG[now()])$("#d"+now().slice(-2))?.scrollIntoView()}
 addEventListener("hashchange",()=>route());
 // live loader ----------------------------------------------------------

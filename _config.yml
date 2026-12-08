@@ -1,0 +1,3 @@
+# GitHub Pages builds this site with Jekyll so that stats-files.json can list what's in stats/. Don't add a .nojekyll file.
+title: Pā Cup 2027
+exclude: [README.md, stats/README.md]
