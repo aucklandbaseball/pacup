@@ -24,7 +24,6 @@ h1,h2,h3{font-family:var(--d);font-weight:800;letter-spacing:-.01em;line-height:
 <style>
 .top{color:#fff;text-align:center;padding-block:26px 24px;background:linear-gradient(180deg,rgba(26,8,96,0) 35%,rgba(26,8,96,.3)),radial-gradient(34% 60% at 52% 0,#573fed,rgba(90,61,240,0)),radial-gradient(34% 80% at 100% 100%,#1d29c9,rgba(29,41,201,0)),radial-gradient(40% 80% at 0 0,#12be52,rgba(15,174,76,0)),radial-gradient(40% 70% at 100% 0,#f0268f,rgba(238,38,144,0)),var(--wash)}
 .mk{height:clamp(74px,16vw,118px);display:block;margin:0 auto 22px}.top h1{font-size:clamp(46px,13.5vw,92px);line-height:.95;text-transform:uppercase;white-space:nowrap}.top p{font:800 clamp(17px,4.9vw,30px)/1.2 var(--d);text-transform:uppercase;margin-top:8px}.top p+p{font:600 clamp(14px,3.6vw,18px)/1.4 var(--d);text-transform:none;margin-top:6px}.top a{color:#fff;text-underline-offset:3px}.top h1,.top p{text-shadow:0 1px 14px rgba(26,8,96,.5)}
-.note{background:light-dark(#1a1040,#241a52);color:#fff;padding-block:9px;font-size:15px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav .in{display:flex;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;font:700 17px var(--d);color:var(--mute);text-decoration:none;padding:14px 13px 14px;position:relative}nav a:first-child{margin-left:-13px}@media(max-width:720px){nav .in{padding-inline:4px;justify-content:space-between}nav a{font-size:clamp(11.5px,3.25vw,17px);letter-spacing:-.01em;padding-inline:clamp(2px,.9vw,6px)}nav a:first-child{margin-left:0}}nav a[aria-current=page]{color:var(--ink)}nav a[aria-current=page]::after{content:"";position:absolute;inset:auto 6px 0;height:5px;border-radius:5px 5px 0 0;background:var(--wash)}
 main{padding-block:20px 64px}.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;align-items:center}
@@ -32,7 +31,6 @@ main{padding-block:20px 64px}.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bo
 select{font:inherit;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
 </style>
 <header class="top"><div class="in"><svg class="mk" viewBox="310 95 402 440" role="img" aria-label="Pā"><path fill="#fff" fill-rule="evenodd" d="M415 101h186v64H415zM507 188 317.500 529H388l33.500-57.500H503c58 0 99.500-44 99.500-95 0-13.500-3.500-27-10.500-39.500zM507 318l26 48c10 19-2 45-30 45h-48.500zM624 393l80 136h-77l-38-65c17-16 32-42 35-71z"/></svg><h1>Pā Cup</h1><p>Baseball in the Break 2027</p><p>Auckland, 14–17 January</p><p>Hosted by <a href="https://baysidebaseball.co.nz/">Bayside Baseball Club</a><br>Crossfield Reserve, Glendowie</p></div></header>
-<div class="note" id="note"><div class="in"><b>Draft for review.</b> Times and rules can still change.</div></div>
 <nav aria-label="Sections"><div class="in"><a href="#draw">Draw</a><a href="#standings">Standings</a><a href="#stats">Stats</a><a href="#volunteers">Volunteers</a><a href="#map">Map</a><a href="#rules">Rules</a><a href="#first-aid">First aid</a></div></nav>
 <main class="in">
 <style>
@@ -188,7 +186,7 @@ function calGames(keys){
 function calText(ev){
   const st=d=>new Date(d).toISOString().replace(/[-:]|\.\d+/g,""),x=s=>String(s).replace(/[\;,]/g,"\\$&").replace(/\r?\n/g,"\\n"),now=Date.now(),site="https://pacup.aucklandbaseball.co.nz/";
   const fold=l=>{let o="",n=0;for(const c of l){const b=new TextEncoder().encode(c).length;if(n+b>73){o+="\r\n ";n=1}o+=c;n+=b}return o};
-  const why=e=>[e.note,e.maybe?"The teams aren’t decided yet.":"",$("#note").hidden?"":"This is from a draft draw.","Times can change. Check the live draw: "+site].filter(Boolean).join("\n");
+  const why=e=>[e.note,e.maybe?"The teams aren’t decided yet.":"","Times can change. Check the live draw: "+site].filter(Boolean).join("\n");
   return["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Auckland Baseball Association//Pa Cup 2027//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:Pā Cup 2027",
     ...ev.flatMap(e=>["BEGIN:VEVENT",`UID:pacup2027-${e.id.replace(/[^\w-]/g,"")}@aucklandbaseball.co.nz`,"DTSTAMP:"+st(now),"LAST-MODIFIED:"+st(now),"SEQUENCE:"+Math.floor(now/6e4),"DTSTART:"+st(e.start),"DTEND:"+st(e.end),"SUMMARY:"+x(e.title),"LOCATION:"+x("83 Crossfield Road, Glendowie, Auckland 1071"),"DESCRIPTION:"+x(why(e)),"URL:"+site,"STATUS:"+(e.maybe?"TENTATIVE":"CONFIRMED"),"END:VEVENT"]),"END:VCALENDAR",""].map(fold).join("\r\n")}
 function calUp(){
@@ -314,7 +312,7 @@ async function live(){try{
 // draw as a PDF, built from what the page is showing now (public site only)
 const dl=$("#dldraw"),load=u=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${u}"]`))return ok();const e=document.createElement("script");e.src=u;e.onload=ok;e.onerror=()=>{e.remove();no()};document.head.append(e)});
 if(dl)dl.onclick=async()=>{dl.disabled=true;dl.textContent="Making PDF…";try{if(SHEET)await Promise.race([live(),new Promise(r=>setTimeout(r,4000))]);await load("pdf/jspdf.js");await load("pdf/autotable.js");await load("pdf/draw.js");
-  await makeDrawPdf({games,days:LONG,events:EV,stage:STG,rules:D.rules.table,draft:!$("#note").hidden,time:t=>t12(t).join(" "),name:(g,k)=>short(nm(g,k),g.grade)});dl.textContent="Download PDF"}catch(e){dl.textContent="Couldn’t make it, try again"}dl.disabled=false};
+  await makeDrawPdf({games,days:LONG,events:EV,stage:STG,rules:D.rules.table,draft:false,time:t=>t12(t).join(" "),name:(g,k)=>short(nm(g,k),g.grade)});dl.textContent="Download PDF"}catch(e){dl.textContent="Couldn’t make it, try again"}dl.disabled=false};
 render();route(true);
 if(SHEET){live();setInterval(()=>{if(!document.hidden)live()},60000)}
 }
