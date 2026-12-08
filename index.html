@@ -42,7 +42,7 @@ select{font:inherit;min-height:44px;padding:0 10px;border:1px solid var(--line);
 .chip{font:800 14px/1 var(--d);color:#fff;border-radius:5px;padding:7px 0;text-align:center}.c12U{background:var(--g12)}.c14U{background:var(--g14)}.c16U{background:var(--g16)}
 .vs{font-weight:500}.vs i{font-style:normal;color:var(--mute);font-weight:400}.vs b{font-variant-numeric:tabular-nums}.stg{display:block;font-size:14px;color:var(--mute);font-weight:400}.gm.fin{background:var(--deep);color:#fff;border-radius:12px;padding:12px;margin-block:4px;border:0}.gm.fin .vs{font-weight:600}.gm.fin .stg,.gm.fin .dm,.gm.fin .vs i,.gm.fin .lose{color:#fff}.gm.fin .chip{background:#fff;color:#1a1040}.dm{font-size:14px;color:var(--mute);white-space:nowrap;text-underline-offset:3px;text-decoration-color:var(--line);justify-self:start}.ev{padding-block:10px;font-style:italic}@media(max-width:600px){.slot{grid-template-columns:78px minmax(0,1fr)}.slot>time small{display:block;margin:0}.gm{grid-template-columns:48px minmax(0,1fr)}.dm{grid-column:2}.gm .chip{grid-row:1/3}}.lose{color:var(--mute);font-weight:400}
 </style>
-<section id="s-draw"><div class="bar"><div class="seg" id="fg" role="group" aria-label="Grade"></div><select id="ft" aria-label="Team"></select></div><div id="list"></div></section>
+<section id="s-draw"><div class="bar"><div class="seg" id="fg" role="group" aria-label="Grade"></div><select id="ft" aria-label="Team"></select><button class="dl" id="dldraw">Download PDF</button></div><div id="list"></div></section>
 <style>
 table{border-collapse:collapse;width:100%;margin-top:8px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font:700 14px var(--d);color:var(--mute)}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.box{margin-bottom:32px}.box h2{display:flex;gap:10px;align-items:center}.box h2 .chip{padding:7px 10px;font-size:16px}.sub{color:var(--mute);margin-top:8px;max-width:68ch}
 </style>
@@ -55,7 +55,7 @@ table{border-collapse:collapse;width:100%;margin-top:8px}th,td{text-align:left;p
 </style>
 <section id="s-volunteers" hidden><div class="tot" id="vt"></div><p class="sub" style="margin:0 0 14px">Tell your coach or manager which spot you can take.</p><div class="bar"><div class="seg" id="vo" role="group" aria-label="Show"></div><select id="vd" aria-label="Day"></select></div><div id="vol"></div></section>
 <style>
-.dl{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--deep);color:#fff;font:700 16px var(--d);text-decoration:none}.rl{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:2px 16px;padding-block:9px;border-bottom:1px solid var(--line)}.rl b.k{font-weight:600}.rs{margin-top:26px}.bt{font:800 12px var(--d);color:var(--good);white-space:nowrap}ul.r{padding-left:20px;margin:10px 0 0;display:grid;gap:8px;max-width:75ch}.scroll{overflow-x:auto}.done{color:var(--bad);font-weight:600}
+.dl{border:0;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--deep);color:#fff;font:700 16px var(--d);text-decoration:none}.rl{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:2px 16px;padding-block:9px;border-bottom:1px solid var(--line)}.rl b.k{font-weight:600}.rs{margin-top:26px}.bt{font:800 12px var(--d);color:var(--good);white-space:nowrap}ul.r{padding-left:20px;margin:10px 0 0;display:grid;gap:8px;max-width:75ch}.scroll{overflow-x:auto}.done{color:var(--bad);font-weight:600}
 @media(max-width:480px){.rl{grid-template-columns:minmax(0,1fr)}}
 .aid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.aid>div{background:var(--sur);border-radius:10px;padding:16px 18px}.aid .big{font:800 42px/1 var(--d);color:var(--bad)}.aid ol,.aid ul{margin:8px 0 0;padding-left:20px}
 </style>
@@ -172,6 +172,10 @@ async function live(){try{
   for(const g of games.filter(g=>g.stage==="Pool")){if(g.homeName&&D.teams[g.grade][g.home])D.teams[g.grade][g.home]=g.homeName;if(g.awayName&&D.teams[g.grade][g.away])D.teams[g.grade][g.away]=g.awayName}
   if(b[0]?.Job)jobs=b.map(r=>({date:day(r.Date),time:r.Time,job:r.Job,need:+r.Needed||1,names:r.Names}));
   render()}catch(e){}}
+// draw as a PDF, built from what the page is showing now (public site only)
+const dl=$("#dldraw"),load=u=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${u}"]`))return ok();const e=document.createElement("script");e.src=u;e.onload=ok;e.onerror=()=>{e.remove();no()};document.head.append(e)});
+if(dl)dl.onclick=async()=>{dl.disabled=true;dl.textContent="Making PDF…";try{if(SHEET)await Promise.race([live(),new Promise(r=>setTimeout(r,4000))]);await load("pdf/jspdf.js");await load("pdf/autotable.js");await load("pdf/draw.js");
+  await makeDrawPdf({games,days:LONG,events:EV,stage:STG,rules:D.rules.table,draft:!$("#note").hidden,time:t=>t12(t).join(" "),name:(g,k)=>short(nm(g,k),g.grade)});dl.textContent="Download PDF"}catch(e){dl.textContent="Couldn’t make it, try again"}dl.disabled=false};
 render();route(true);
 if(SHEET){live();setInterval(()=>{if(!document.hidden)live()},60000)}
 }
