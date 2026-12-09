@@ -27,7 +27,7 @@ window.makeDrawPdf = async function (d) {
       const g = r.g, sc = g.hs !== "" && g.as !== "" && g.hs != null && g.as != null;
       const h = d.name(g, "home"), a = d.name(g, "away");
       rows.push([{ content: tm, styles: { fontStyle: "bold" } }, { content: String(g.diamond), styles: { halign: "center" } }, { content: g.grade, styles: { textColor: GC[g.grade], fontStyle: "bold" } },
-        { content: (d.stage[g.stage] ? d.stage[g.stage] + ": " : "") + (sc ? `${h} ${g.hs}, ${a} ${g.as}` : `${h} v ${a}`) + (g.status ? ` (${g.status})` : ""), styles: g.stage === "Final" ? { fontStyle: "bold" } : {} }, g.plate || "", g.base || "", g.gc || "", g.helper || ""]);
+        { content: ((g.label ?? d.stage[g.stage]) ? (g.label ?? d.stage[g.stage]) + ": " : "") + (sc ? `${h} ${g.hs}, ${a} ${g.as}` : `${h} v ${a}`) + (g.status ? ` (${g.status})` : ""), styles: g.stage === "Final" ? { fontStyle: "bold" } : {} }, g.plate || "", g.base || "", g.gc || "", g.helper || ""]);
     }
   }
   const base = { font: "LS", fontSize: 9, textColor: [26, 16, 64], lineColor: [214, 206, 235], lineWidth: .5, cellPadding: { top: 3.3, bottom: 3.3, left: 4, right: 4 }, valign: "middle", overflow: "linebreak" };

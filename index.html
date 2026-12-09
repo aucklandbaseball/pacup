@@ -126,8 +126,9 @@ function nm(g,side){const s=g[side];
   const k=s[0],n=s.slice(1);
   if(k==="S"){const t=table(g.grade);return t.done&&!t.rows.some(r=>r.toss)?t.rows[n-1].n:"Seed "+n}
   const q=by(g.grade+"-"+n);if(scored(q)&&+q.hs!==+q.as)return nm(q,(+q.hs>+q.as)===(k==="W")?"home":"away");
-  return(k==="W"?"Winner":"Loser")+" of game "+n}
+  return(k==="W"?"Winner":"Loser")+" of "+stg(q).replace("Semi-final","semi").replace(/^semi$/,"the semi")}
 const STG={Semi:"Semi-final",Final:"Final","3rd/4th":"3rd/4th play-off"};
+function stg(g){const s=D.games.filter(x=>x.grade===g.grade&&x.stage==="Semi");return g.stage==="Semi"&&s.length>1?"Semi-final "+(1+s.findIndex(x=>x.id===g.id)):STG[g.stage]||""}
 const EV=[["2027-01-14","09:00","Opening ceremony and whakatau (may move to Wednesday evening)"],["2027-01-16","15:30","Spare slot on every diamond for rained-off games"],["2027-01-17","15:45","Presentations, all grades"]];
 function seg(el,opts,cur,fn){el.innerHTML=opts.map(o=>`<button aria-pressed="${o===cur}">${esc(o)}</button>`).join("");[...el.children].forEach((b,i)=>b.onclick=()=>fn(opts[i]))}
 function teamLine(g){const s=scored(g),x=+g.hs,y=+g.as,side=(k,sc,l)=>`<span class="${s&&l?"lose":""}">${esc(short(nm(g,k),g.grade))}${s?` <b>${sc}</b>`:""}</span>`;
@@ -142,7 +143,7 @@ function drawTab(){
   $("#list").innerHTML=Object.keys(LONG).map(d=>{const gs=games.filter(g=>g.date===d&&mine(g)),ev=EV.filter(e=>e[0]===d),ts=[...new Set([...gs.map(g=>g.start),...ev.map(e=>e[1])])].sort();
     return`<div class="day" id="d${d.slice(-2)}"><h2>${LONG[d]}${d===now()?'<span class="today">Today</span>':""}</h2>`+ts.map(t=>{const[a,b]=t12(t);return`<div class="slot"><time>${a}<small>${b}</small></time><div>`+
       ev.filter(e=>e[1]===t).map(e=>`<div class="ev">${esc(e[2])}</div>`).join("")+
-      gs.filter(g=>g.start===t).sort((x,y)=>x.grade<y.grade?-1:1).map(g=>`<div class="gm${g.stage==="Final"?" fin":""}"><span class="chip c${g.grade}">${g.grade}</span><span class="vs">${STG[g.stage]?`<span class="stg">${STG[g.stage]}</span>`:""}${teamLine(g)}${g.status?`<span class="stg">${esc(g.status)}</span>`:""}</span><a class="dm" href="#map">Diamond ${esc(g.diamond)}</a></div>`).join("")+`</div></div>`}).join("")+`</div>`}).join("")}
+      gs.filter(g=>g.start===t).sort((x,y)=>x.grade<y.grade?-1:1).map(g=>`<div class="gm${g.stage==="Final"?" fin":""}"><span class="chip c${g.grade}">${g.grade}</span><span class="vs">${stg(g)?`<span class="stg">${stg(g)}</span>`:""}${teamLine(g)}${g.status?`<span class="stg">${esc(g.status)}</span>`:""}</span><a class="dm" href="#map">Diamond ${esc(g.diamond)}</a></div>`).join("")+`</div></div>`}).join("")+`</div>`}).join("")}
 function standTab(){
   const how={"12U":"Saturday semis: 1st v 4th and 2nd v 3rd. Sunday: the winners play the final, the others play off for 3rd.","14U":"Sunday morning: 2nd v 3rd. The winner plays 1st in the final.","16U":"Sunday morning: 2nd v 3rd. The winner plays 1st in the final."};
   $("#s-standings").innerHTML=GR.map(g=>{const t=table(g);return`<div class="box"><h2><span class="chip c${g}">${g}</span>Pool games</h2><table><tr><th>Team</th>${["P","W","T","L","RF","RA","Pts"].map(x=>`<th class="n">${x}</th>`).join("")}</tr>`+
@@ -158,7 +159,7 @@ function volTab(){
     const js=jobs.filter(j=>j.date===d&&(!only||names(j).length<j.need)),gs=games.filter(g=>g.date===d&&(!only||ROLES.some(([k])=>!g[k]))).sort((a,b)=>a.start.localeCompare(b.start)||a.diamond-b.diamond);
     if(!js.length&&!gs.length)return"";
     return`<div class="day"><h2>${LONG[d]}</h2>`+(js.length?`<table class="jb"><tr><th>Time</th><th>Job</th><th>Who</th></tr>`+js.map(j=>{const n=names(j),need=Math.max(0,j.need-n.length);return`<tr class="${need?"open2":""}"><td style="white-space:nowrap">${esc(j.time)}</td><td>${esc(j.job)}</td><td>${n.map(esc).join(", ")}${n.length&&need?", ":""}${need?`<b style="white-space:nowrap">${need} needed</b>`:""}</td></tr>`}).join("")+`</table>`:"")+
-    gs.map(g=>{const[a,b]=t12(g.start);return`<div class="vg"><div class="vh"><span style="white-space:nowrap">${a} ${b}</span><span class="chip c${g.grade}">${g.grade}</span><span style="color:var(--ink);font-size:16px">${STG[g.stage]?STG[g.stage]+": ":""}${esc(short(nm(g,"home"),g.grade))} v ${esc(short(nm(g,"away"),g.grade))}</span><span>Diamond ${esc(g.diamond)}</span></div><div class="roles">`+
+    gs.map(g=>{const[a,b]=t12(g.start);return`<div class="vg"><div class="vh"><span style="white-space:nowrap">${a} ${b}</span><span class="chip c${g.grade}">${g.grade}</span><span style="color:var(--ink);font-size:16px">${stg(g)?stg(g)+": ":""}${esc(short(nm(g,"home"),g.grade))} v ${esc(short(nm(g,"away"),g.grade))}</span><span>Diamond ${esc(g.diamond)}</span></div><div class="roles">`+
       ROLES.filter(([k])=>!only||!g[k]).map(([k,l])=>`<div class="role${g[k]?"":" open"}"><small>${l}</small>${g[k]?esc(g[k]):"<b>Needed</b>"}</div>`).join("")+`</div></div>`}).join("")+`</div>`}).join("")}
 const tag=s=>s.replace(/ \[B\]/g,' <span class="bt">Pā Cup</span>'),ul=a=>`<ul class="r">${a.map(x=>`<li>${tag(x)}</li>`).join("")}</ul>`;
 function rulesTab(){
@@ -172,16 +173,16 @@ const calSave="pacup-teams",calOver=g=>+calAt(g)+g.mins*6e4,calAt=g=>new Date(`$
 let calPick=null,calUrl="";
 const calMay=(g,n)=>["home","away"].some(k=>{const x=nm(g,k);return x===n||(calUnk.test(x)&&(g[k][0]==="S"||calMay(by(g.grade+"-"+g[k].slice(1)),n)))});
 function calGames(keys){
-  const out=new Map(),tm=g=>t12(g.start).join(" "),stage=g=>(STG[g.stage]||"").toLowerCase();
+  const out=new Map(),tm=g=>t12(g.start).join(" "),stage=g=>stg(g).toLowerCase();
   const put=(id,gs,title,maybe)=>{const dm=new Set(gs.map(g=>g.diamond));out.set(id,{id,maybe,start:Math.min(...gs.map(calAt)),end:Math.max(...gs.map(calOver)),title:`Pā Cup ${gs[0].grade}: ${title}${dm.size===1?", Diamond "+gs[0].diamond:""}`,note:gs.length===1&&gs[0].status||""})};
   for(const key of keys){
     const[gr,s]=key.split("-"),n=D.teams[gr]?.[s];if(!n)continue;
     const left=games.filter(g=>g.grade===gr&&!scored(g)&&calOver(g)>Date.now()),inn=g=>nm(g,"home")===n||nm(g,"away")===n;
-    for(const g of left.filter(inn)){const side=k=>{const x=nm(g,k);return calUnk.test(x)?x.toLowerCase():short(x,gr)};put(g.id,[g],(STG[g.stage]?stage(g)+", ":"")+side("home")+" v "+side("away"))}
+    for(const g of left.filter(inn)){const side=k=>{const x=nm(g,k);return calUnk.test(x)?x.toLowerCase():short(x,gr)};put(g.id,[g],(stg(g)?stage(g)+", ":"")+side("home")+" v "+side("away"))}
     for(const d of Object.keys(LONG)){
       const p=left.filter(g=>g.date===d&&!inn(g)&&calMay(g,n)).sort((a,b)=>a.start.localeCompare(b.start));if(!p.length)continue;
       if(games.some(g=>g.date===d&&g.grade===gr&&inn(g)))for(const g of p)put(`${g.id}-maybe`,[g],`${stage(g)}, if ${short(n,gr)} get there`,true);
-      else put(`${gr}-${d.slice(-2)}-maybe`,p,p.every(g=>g.stage===p[0].stage)?`${stage(p[0])} (${p.map(tm).join(" or ")})`:`finals day (${p.map(g=>stage(g)+" "+tm(g)).join(", ")})`,true)}}
+      else put(`${gr}-${d.slice(-2)}-maybe`,p,p.every(g=>g.stage===p[0].stage)?`${STG[p[0].stage].toLowerCase()} (${p.map(tm).join(" or ")})`:`finals day (${p.map(g=>stage(g)+" "+tm(g)).join(", ")})`,true)}}
   return[...out.values()].filter(e=>!(e.id.endsWith("-maybe")&&out.has(e.id.slice(0,-6)))).sort((a,b)=>a.start-b.start)}
 function calText(ev){
   const st=d=>new Date(d).toISOString().replace(/[-:]|\.\d+/g,""),x=s=>String(s).replace(/[\;,]/g,"\\$&").replace(/\r?\n/g,"\\n"),now=Date.now(),site="https://pacup.aucklandbaseball.co.nz/";
@@ -312,7 +313,7 @@ async function live(){try{
 // draw as a PDF, built from what the page is showing now (public site only)
 const dl=$("#dldraw"),load=u=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${u}"]`))return ok();const e=document.createElement("script");e.src=u;e.onload=ok;e.onerror=()=>{e.remove();no()};document.head.append(e)});
 if(dl)dl.onclick=async()=>{dl.disabled=true;dl.textContent="Making PDF…";try{if(SHEET)await Promise.race([live(),new Promise(r=>setTimeout(r,4000))]);await load("pdf/jspdf.js");await load("pdf/autotable.js");await load("pdf/draw.js");
-  await makeDrawPdf({games,days:LONG,events:EV,stage:STG,rules:D.rules.table,draft:false,time:t=>t12(t).join(" "),name:(g,k)=>short(nm(g,k),g.grade)});dl.textContent="Download PDF"}catch(e){dl.textContent="Couldn’t make it, try again"}dl.disabled=false};
+  await makeDrawPdf({games:games.map(g=>({...g,label:stg(g)})),days:LONG,events:EV,stage:STG,rules:D.rules.table,draft:false,time:t=>t12(t).join(" "),name:(g,k)=>short(nm(g,k),g.grade)});dl.textContent="Download PDF"}catch(e){dl.textContent="Couldn’t make it, try again"}dl.disabled=false};
 render();route(true);
 if(SHEET){live();setInterval(()=>{if(!document.hidden)live()},60000)}
 }
