@@ -129,7 +129,7 @@ function nm(g,side){const s=g[side];
   return(k==="W"?"Winner":"Loser")+" of "+stg(q).replace("Semi-final","semi").replace(/^semi$/,"the semi")}
 const STG={Semi:"Semi-final",Final:"Final","3rd/4th":"3rd/4th play-off"};
 function stg(g){const s=D.games.filter(x=>x.grade===g.grade&&x.stage==="Semi");return g.stage==="Semi"&&s.length>1?"Semi-final "+(1+s.findIndex(x=>x.id===g.id)):STG[g.stage]||""}
-const EV=[["2027-01-13","18:00","Pre-tournament technical meetings, opening ceremony and jersey presentations. Light food provided."],["2027-01-16","15:30","Spare slot on every diamond for rained-off games"],["2027-01-17","15:45","Presentations, all grades"]];
+const EV=[["2027-01-13","18:00","Opening night at Bayside, Crossfield. All players and coaches are required to attend: pre-tournament technical meetings, opening ceremony and jersey presentations. Light food provided."],["2027-01-16","15:30","Spare slot on every diamond for rained-off games"],["2027-01-17","15:45","Presentations, all grades"]];
 function seg(el,opts,cur,fn){el.innerHTML=opts.map(o=>`<button aria-pressed="${o===cur}">${esc(o)}</button>`).join("");[...el.children].forEach((b,i)=>b.onclick=()=>fn(opts[i]))}
 function teamLine(g){const s=scored(g),x=+g.hs,y=+g.as,side=(k,sc,l)=>`<span class="${s&&l?"lose":""}">${esc(short(nm(g,k),g.grade))}${s?` <b>${sc}</b>`:""}</span>`;
   return side("home",x,x<y)+" <i>v</i> "+side("away",y,y<x)}
