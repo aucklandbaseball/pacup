@@ -102,7 +102,7 @@ const D={"teams": {"12U": {"A": "12U Kahurangi", "B": "12U Kakariki", "C": "12U 
 const SHEET="1qeyfQbTncoQ-O81MTCN1o-fRXw4Kwa0SWMoIdQG3Dks";
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const GR=["12U","14U","16U"],ROLES=[["plate","Plate umpire"],["base","Base umpire"],["gc","GameChanger scorer"],["helper","Scoring helper"]];
-const LONG={"2027-01-14":"Thursday 14 January","2027-01-15":"Friday 15 January","2027-01-16":"Saturday 16 January","2027-01-17":"Sunday 17 January"};
+const LONG={"2027-01-13":"Wednesday 13 January","2027-01-14":"Thursday 14 January","2027-01-15":"Friday 15 January","2027-01-16":"Saturday 16 January","2027-01-17":"Sunday 17 January"};
 let games=D.games.map(g=>({...g})),jobs=D.jobs.map(j=>({...j})),f={g:"All",t:""},v={o:"Open spots",d:""},rg="12U";
 const t12=t=>{const[h,m]=t.split(":").map(Number);return[((h+11)%12+1)+":"+String(m).padStart(2,"0"),h<12?"am":"pm"]};
 const has=x=>x!==""&&x!=null&&!isNaN(x),scored=g=>has(g.hs)&&has(g.as),by=id=>games.find(g=>g.id===id);
@@ -129,7 +129,7 @@ function nm(g,side){const s=g[side];
   return(k==="W"?"Winner":"Loser")+" of "+stg(q).replace("Semi-final","semi").replace(/^semi$/,"the semi")}
 const STG={Semi:"Semi-final",Final:"Final","3rd/4th":"3rd/4th play-off"};
 function stg(g){const s=D.games.filter(x=>x.grade===g.grade&&x.stage==="Semi");return g.stage==="Semi"&&s.length>1?"Semi-final "+(1+s.findIndex(x=>x.id===g.id)):STG[g.stage]||""}
-const EV=[["2027-01-14","09:00","Opening ceremony and whakatau (may move to Wednesday evening)"],["2027-01-16","15:30","Spare slot on every diamond for rained-off games"],["2027-01-17","15:45","Presentations, all grades"]];
+const EV=[["2027-01-13","18:00","Pre-tournament technical meetings, opening ceremony and jersey presentations. Light food provided."],["2027-01-16","15:30","Spare slot on every diamond for rained-off games"],["2027-01-17","15:45","Presentations, all grades"]];
 function seg(el,opts,cur,fn){el.innerHTML=opts.map(o=>`<button aria-pressed="${o===cur}">${esc(o)}</button>`).join("");[...el.children].forEach((b,i)=>b.onclick=()=>fn(opts[i]))}
 function teamLine(g){const s=scored(g),x=+g.hs,y=+g.as,side=(k,sc,l)=>`<span class="${s&&l?"lose":""}">${esc(short(nm(g,k),g.grade))}${s?` <b>${sc}</b>`:""}</span>`;
   return side("home",x,x<y)+" <i>v</i> "+side("away",y,y<x)}
@@ -153,7 +153,7 @@ function volTab(){
   const open=games.reduce((n,g)=>n+ROLES.filter(([k])=>!g[k]).length,0)+jobs.reduce((n,j)=>n+Math.max(0,j.need-names(j).length),0);
   $("#vt").textContent=open?open+" spots to fill":"Every spot is filled. Thank you!";
   seg($("#vo"),["Open spots","Everything"],v.o,o=>{v.o=o;volTab()});
-  $("#vd").innerHTML=`<option value="">All days</option>`+Object.keys(LONG).map(d=>`<option value="${d}"${d===v.d?" selected":""}>${LONG[d]}</option>`).join("");$("#vd").onchange=e=>{v.d=e.target.value;volTab()};
+  $("#vd").innerHTML=`<option value="">All days</option>`+Object.keys(LONG).filter(d=>games.some(g=>g.date===d)||jobs.some(j=>j.date===d)).map(d=>`<option value="${d}"${d===v.d?" selected":""}>${LONG[d]}</option>`).join("");$("#vd").onchange=e=>{v.d=e.target.value;volTab()};
   const only=v.o==="Open spots";
   $("#vol").innerHTML=Object.keys(LONG).filter(d=>!v.d||d===v.d).map(d=>{
     const js=jobs.filter(j=>j.date===d&&(!only||names(j).length<j.need)),gs=games.filter(g=>g.date===d&&(!only||ROLES.some(([k])=>!g[k]))).sort((a,b)=>a.start.localeCompare(b.start)||a.diamond-b.diamond);
@@ -302,7 +302,7 @@ function route(first){const h=location.hash.slice(1),t=TABS.includes(h)?h:/^stat
 addEventListener("hashchange",()=>route());
 // live loader ----------------------------------------------------------
 const csv=s=>{const R=[[]];let c="",q=false;for(let i=0;i<s.length;i++){const k=s[i];if(q){if(k==='"'){if(s[i+1]==='"'){c+=k;i++}else q=false}else c+=k}else if(k==='"')q=true;else if(k===","){R.at(-1).push(c);c=""}else if(k==="\n"){R.at(-1).push(c.replace(/\r$/,""));c="";R.push([])}else c+=k}R.at(-1).push(c);const h=R[0].map(x=>x.trim());return R.slice(1).filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(h.map((x,i)=>[x,(r[i]||"").trim()])))};
-const day=x=>{const m=/\b(1[4-7])\b/.exec(x||"");return m?"2027-01-"+m[1]:""},clock=x=>{const m=/^(\d{1,2})[:.](\d\d)\s*([ap])?/i.exec((x||"").trim());if(!m)return"";let h=+m[1];if(m[3]?/p/i.test(m[3])&&h<12:h<8)h+=12;return String(h).padStart(2,"0")+":"+m[2]};
+const day=x=>{const m=/\b(1[3-7])\b/.exec(x||"");return m?"2027-01-"+m[1]:""},clock=x=>{const m=/^(\d{1,2})[:.](\d\d)\s*([ap])?/i.exec((x||"").trim());if(!m)return"";let h=+m[1];if(m[3]?/p/i.test(m[3])&&h<12:h<8)h+=12;return String(h).padStart(2,"0")+":"+m[2]};
 async function live(){try{
   const get=async t=>{const r=await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=1&sheet=${t}&_=${Date.now()}`,{cache:"no-store"});if(!r.ok)throw 0;return csv(await r.text())};
   const[a,b]=await Promise.all([get("Games"),get("Jobs")]),M=Object.fromEntries(a.map(r=>[r.Game,r]));if(!a[0]?.Game)throw 0;
