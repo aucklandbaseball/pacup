@@ -42,7 +42,7 @@ select{font:inherit;min-height:44px;padding:0 10px;border:1px solid var(--line);
 </style>
 <section id="s-draw"><div class="bar"><div class="seg" id="fg" role="group" aria-label="Grade"></div><select id="ft" aria-label="Team"></select><button class="dl" id="dldraw">Download PDF</button><button class="dl" id="calbtn" aria-expanded="false" aria-controls="calp">Add to calendar</button></div><div class="calp" id="calp" hidden></div><div id="list"></div></section>
 <style>
-table{border-collapse:collapse;width:100%;margin-top:8px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font:700 14px var(--d);color:var(--mute)}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.box{margin-bottom:32px}.box h2{display:flex;gap:10px;align-items:center}.box h2 .chip{padding:7px 10px;font-size:16px}.sub{color:var(--mute);margin-top:8px;max-width:68ch}
+table{border-collapse:collapse;width:100%;margin-top:8px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font:700 14px var(--d);color:var(--mute)}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.box{margin-bottom:32px}.box h2{display:flex;gap:10px;align-items:center}.box h2 .chip{padding:7px 10px;font-size:16px}.sub{color:var(--mute);margin-top:8px;max-width:68ch}.gcw:not(:empty){margin-top:14px;min-height:120px;color-scheme:light}
 </style>
 <section id="s-standings" hidden></section>
 <style>
@@ -101,6 +101,8 @@ const D={"teams": {"12U": {"A": "12U Kahurangi", "B": "12U Kakariki", "C": "12U 
 // Live data: the id of a Google Sheet that anyone with the link can view. Blank = show the draw built into this page.
 const SHEET="1qeyfQbTncoQ-O81MTCN1o-fRXw4Kwa0SWMoIdQG3Dks";
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// GameChanger scoreboard widgets, one a grade (made in GameChanger: tournament > Tools). Blank = not shown.
+const GCW={"12U":"c57efedb-d9b0-4bff-995b-efed0fcbbee1","14U":"784ece37-0f37-4a9b-bd0e-49d7b7a001cd","16U":"9eba433d-9284-4c14-9dcc-c38d48715a9e"};
 const GR=["12U","14U","16U"],ROLES=[["plate","Plate umpire"],["base","Base umpire"],["gc","GameChanger scorer"],["helper","Scoring helper"]];
 const LONG={"2027-01-13":"Wednesday 13 January","2027-01-14":"Thursday 14 January","2027-01-15":"Friday 15 January","2027-01-16":"Saturday 16 January","2027-01-17":"Sunday 17 January"};
 let games=D.games.map(g=>({...g})),jobs=D.jobs.map(j=>({...j})),f={g:"All",t:""},v={o:"Open spots",d:""},rg="12U";
@@ -146,8 +148,12 @@ function drawTab(){
       gs.filter(g=>g.start===t).sort((x,y)=>x.grade<y.grade?-1:1).map(g=>`<div class="gm${g.stage==="Final"?" fin":""}"><span class="chip c${g.grade}">${g.grade}</span><span class="vs">${stg(g)?`<span class="stg">${stg(g)}</span>`:""}${teamLine(g)}${g.status?`<span class="stg">${esc(g.status)}</span>`:""}</span><a class="dm" href="#map">Diamond ${esc(g.diamond)}</a></div>`).join("")+`</div></div>`}).join("")+`</div>`}).join("")}
 function standTab(){
   const how={"12U":"Saturday semis: 1st v 4th and 2nd v 3rd. Sunday: the winners play the final, the others play off for 3rd.","14U":"Sunday morning: 2nd v 3rd. The winner plays 1st in the final.","16U":"Sunday morning: 2nd v 3rd. The winner plays 1st in the final."};
-  $("#s-standings").innerHTML=GR.map(g=>{const t=table(g);return`<div class="box"><h2><span class="chip c${g}">${g}</span>Pool games</h2><table><tr><th>Team</th>${["P","W","T","L","RF","RA","Pts"].map(x=>`<th class="n">${x}</th>`).join("")}</tr>`+
-    t.rows.map(r=>`<tr><td>${esc(short(r.n,g))}${r.toss&&t.done?" (coin toss)":""}</td>${[r.p,r.w,r.t,r.l,r.rf,r.ra].map(x=>`<td class="n">${x}</td>`).join("")}<td class="n"><b>${r.pts}</b></td></tr>`).join("")+`</table><p class="sub">${how[g]}</p></div>`}).join("")+`<p class="sub">Win 2 points, tie 1. If teams are level: head-to-head, then fewest runs allowed (RA), then run difference, then a coin toss.</p>`}
+  if(!$("#st-12U"))$("#s-standings").innerHTML=GR.map(g=>`<div class="box"><div id="st-${g}"></div><div class="gcw" id="gc-${g}"></div></div>`).join("")+`<p class="sub">Win 2 points, tie 1. If teams are level: head-to-head, then fewest runs allowed (RA), then run difference, then a coin toss.</p>`;
+  for(const g of GR){const t=table(g);$("#st-"+g).innerHTML=`<h2><span class="chip c${g}">${g}</span>Pool games</h2><table><tr><th>Team</th>${["P","W","T","L","RF","RA","Pts"].map(x=>`<th class="n">${x}</th>`).join("")}</tr>`+
+    t.rows.map(r=>`<tr><td>${esc(short(r.n,g))}${r.toss&&t.done?" (coin toss)":""}</td>${[r.p,r.w,r.t,r.l,r.rf,r.ra].map(x=>`<td class="n">${x}</td>`).join("")}<td class="n"><b>${r.pts}</b></td></tr>`).join("")+`</table><p class="sub">${how[g]}</p>`}}
+let gcOn=false;
+async function gcWidgets(){if(gcOn||!Object.values(GCW).some(Boolean))return;gcOn=true;
+  try{await load("https://widgets.gc.com/static/js/sdk.v1.js");for(const g of GR)if(GCW[g])window.GC.scoreboard.init({target:"#gc-"+g,widgetId:GCW[g],maxVerticalGamesVisible:4})}catch(e){gcOn=false}}
 const names=j=>String(j.names||"").split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean);
 function volTab(){
   const open=games.reduce((n,g)=>n+ROLES.filter(([k])=>!g[k]).length,0)+jobs.reduce((n,j)=>n+Math.max(0,j.need-names(j).length),0);
@@ -297,7 +303,7 @@ function stPlayer(p,d){
   <div class="lg">${Object.entries(ST_SET).filter(([l])=>show[l]).map(([l,ks])=>`<section class="lc"><h3>${l}<abbr>Rank in ${ST.g}</abbr></h3><table class="kv">${ks.map(k=>`<tr><th>${ST_COL[k][1]}</th><td class="vl">${stFmt(k,p.v[k])}</td><td>${rank(k)}</td></tr>`).join("")}</table></section>`).join("")}</div>`}
 
 const TABS=["draw","standings","stats","volunteers","map","rules","first-aid"];
-function route(first){const h=location.hash.slice(1),t=TABS.includes(h)?h:/^stats-/.test(h)?"stats":"draw";for(const x of TABS)$("#s-"+x).hidden=x!==t;document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+t?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(t==="stats")statsRoute(h);
+function route(first){const h=location.hash.slice(1),t=TABS.includes(h)?h:/^stats-/.test(h)?"stats":"draw";for(const x of TABS)$("#s-"+x).hidden=x!==t;document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+t?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(t==="stats")statsRoute(h);if(t==="standings")gcWidgets();
   if(!first)scrollTo(0,Math.min(scrollY,$("nav").offsetTop));else if(t==="draw"&&LONG[now()])$("#d"+now().slice(-2))?.scrollIntoView()}
 addEventListener("hashchange",()=>route());
 // live loader ----------------------------------------------------------
