@@ -42,7 +42,7 @@ select{font:inherit;min-height:44px;padding:0 10px;border:1px solid var(--line);
 </style>
 <section id="s-draw"><div class="bar"><div class="seg" id="fg" role="group" aria-label="Grade"></div><select id="ft" aria-label="Team"></select><button class="dl" id="dldraw">Download PDF</button><button class="dl" id="calbtn" aria-expanded="false" aria-controls="calp">Add to calendar</button></div><div class="calp" id="calp" hidden></div><div id="list"></div></section>
 <style>
-table{border-collapse:collapse;width:100%;margin-top:8px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font:700 14px var(--d);color:var(--mute)}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.box{margin-bottom:32px}.box h2{display:flex;gap:10px;align-items:center}.box h2 .chip{padding:7px 10px;font-size:16px}.sub{color:var(--mute);margin-top:8px;max-width:68ch}.gcw:not(:empty){margin-top:14px;min-height:120px;color-scheme:light}
+table{border-collapse:collapse;width:100%;margin-top:8px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font:700 14px var(--d);color:var(--mute)}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.box{margin-bottom:32px}.box h2{display:flex;gap:10px;align-items:center}.box h2 .chip{padding:7px 10px;font-size:16px}.sub{color:var(--mute);margin-top:8px;max-width:68ch}.fol{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}.fol span{width:100%;font:700 14px var(--d);color:var(--mute)}.fol a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:700 15px var(--d);text-decoration:none}.fol a::after{content:"↗";margin-left:6px;color:var(--mute);font-weight:400}.gcw:not(:empty){margin-top:14px;min-height:120px;color-scheme:light}
 </style>
 <section id="s-standings" hidden></section>
 <style>
@@ -103,6 +103,8 @@ const SHEET="1qeyfQbTncoQ-O81MTCN1o-fRXw4Kwa0SWMoIdQG3Dks";
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // GameChanger scoreboard widgets, one a grade (made in GameChanger: tournament > Tools). Blank = not shown.
 const GCW={"12U":"c57efedb-d9b0-4bff-995b-efed0fcbbee1","14U":"784ece37-0f37-4a9b-bd0e-49d7b7a001cd","16U":"9eba433d-9284-4c14-9dcc-c38d48715a9e"};
+// GameChanger team ids, by grade and draw slot (web.gc.com/teams/<id>). Blank = no follow link for that team.
+const GCT={"12U":{"A":"GLN4k8J18aKl","B":"CdKShHujgW9L","C":"D3cBhicTAOIK","D":"dxBAYBSFRjfC"},"14U":{"A":"fSMUhVVaMmux","B":"uuwHfwIQuZwY","C":"wUgImncIHrcp"},"16U":{"A":"N7OR0n5dbSLV","B":"m29N8n3Pkz2M","C":"VES2NZCWQ8gY"}};
 const GR=["12U","14U","16U"],ROLES=[["plate","Plate umpire"],["base","Base umpire"],["gc","GameChanger scorer"],["helper","Scoring helper"]];
 const LONG={"2027-01-13":"Wednesday 13 January","2027-01-14":"Thursday 14 January","2027-01-15":"Friday 15 January","2027-01-16":"Saturday 16 January","2027-01-17":"Sunday 17 January"};
 let games=D.games.map(g=>({...g})),jobs=D.jobs.map(j=>({...j})),f={g:"All",t:""},v={o:"Open spots",d:""},rg="12U";
@@ -148,9 +150,11 @@ function drawTab(){
       gs.filter(g=>g.start===t).sort((x,y)=>x.grade<y.grade?-1:1).map(g=>`<div class="gm${g.stage==="Final"?" fin":""}"><span class="chip c${g.grade}">${g.grade}</span><span class="vs">${stg(g)?`<span class="stg">${stg(g)}</span>`:""}${teamLine(g)}${g.status?`<span class="stg">${esc(g.status)}</span>`:""}</span><a class="dm" href="#map">Diamond ${esc(g.diamond)}</a></div>`).join("")+`</div></div>`}).join("")+`</div>`}).join("")}
 function standTab(){
   const how={"12U":"Saturday semis: 1st v 4th and 2nd v 3rd. Sunday: the winners play the final, the others play off for 3rd.","14U":"Sunday morning: 2nd v 3rd. The winner plays 1st in the final.","16U":"Sunday morning: 2nd v 3rd. The winner plays 1st in the final."};
-  if(!$("#st-12U"))$("#s-standings").innerHTML=GR.map(g=>`<div class="box"><div id="st-${g}"></div><div class="gcw" id="gc-${g}"></div></div>`).join("")+`<p class="sub">Win 2 points, tie 1. If teams are level: head-to-head, then fewest runs allowed (RA), then run difference, then a coin toss.</p>`;
+  if(!$("#st-12U"))$("#s-standings").innerHTML=GR.map(g=>`<div class="box"><div id="st-${g}"></div><div class="gcw" id="gc-${g}"></div></div>`).join("")+`<p class="sub">Win 2 points, tie 1. If teams are level: head-to-head, then fewest runs allowed (RA), then run difference, then a coin toss.</p><p class="sub">To follow a team on GameChanger, tap its name, then Follow team. You’ll need a free GameChanger account. Parents can then ask to be linked to their child.</p>`;
   for(const g of GR){const t=table(g);$("#st-"+g).innerHTML=`<h2><span class="chip c${g}">${g}</span>Pool games</h2><table><tr><th>Team</th>${["P","W","T","L","RF","RA","Pts"].map(x=>`<th class="n">${x}</th>`).join("")}</tr>`+
-    t.rows.map(r=>`<tr><td>${esc(short(r.n,g))}${r.toss&&t.done?" (coin toss)":""}</td>${[r.p,r.w,r.t,r.l,r.rf,r.ra].map(x=>`<td class="n">${x}</td>`).join("")}<td class="n"><b>${r.pts}</b></td></tr>`).join("")+`</table><p class="sub">${how[g]}</p>`}}
+    t.rows.map(r=>`<tr><td>${esc(short(r.n,g))}${r.toss&&t.done?" (coin toss)":""}</td>${[r.p,r.w,r.t,r.l,r.rf,r.ra].map(x=>`<td class="n">${x}</td>`).join("")}<td class="n"><b>${r.pts}</b></td></tr>`).join("")+`</table><p class="sub">${how[g]}</p>`+fol(g)}}
+function fol(g){const l=Object.entries(D.teams[g]).filter(([k])=>GCT[g]?.[k]).map(([k,n])=>`<a href="https://web.gc.com/teams/${GCT[g][k]}" target="_blank" rel="noopener">${esc(short(n,g))}</a>`);
+  return l.length?`<div class="fol"><span>Follow on GameChanger</span>${l.join("")}</div>`:""}
 let gcOn=false;
 async function gcWidgets(){if(gcOn||!Object.values(GCW).some(Boolean))return;gcOn=true;
   try{await load("https://widgets.gc.com/static/js/sdk.v1.js");for(const g of GR)if(GCW[g])window.GC.scoreboard.init({target:"#gc-"+g,widgetId:GCW[g],maxVerticalGamesVisible:4})}catch(e){gcOn=false}}
